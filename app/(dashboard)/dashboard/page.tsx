@@ -1,3 +1,4 @@
+import { ServiceLogo } from '@/components/ui/ServiceLogo'
 import { createClient } from '@/lib/supabase/server'
 import { calculateStats, formatCurrency, CATEGORY_CONFIG } from '@/lib/utils'
 import { StatsCharts } from '@/components/dashboard/StatsCharts'
@@ -77,18 +78,12 @@ export default async function DashboardPage() {
                             .map(s => (
                                 <div key={s.id} className="flex items-center justify-between p-4">
                                     <div className="flex items-center gap-3">
-                                        <div className="w-9 h-9 rounded-lg overflow-hidden bg-muted flex items-center justify-center shrink-0">
-                                            {s.cancel_url ? (
-                                                <img
-                                                    src={`https://www.google.com/s2/favicons?domain=${new URL(s.cancel_url).hostname}&sz=64`}
-                                                    alt={s.name}
-                                                    className="w-7 h-7"
-                                                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
-                                                />
-                                            ) : (
-                                                <span className="text-lg">{CATEGORY_CONFIG[s.category]?.emoji}</span>
-                                            )}
-                                        </div>
+                                        <ServiceLogo
+                                            name={s.name}
+                                            cancelUrl={s.cancel_url}
+                                            emoji={CATEGORY_CONFIG[s.category]?.emoji ?? '📦'}
+                                            size="sm"
+                                        />
                                         <div>
                                             <p className="font-medium">{s.name}</p>
                                             <p className="text-sm text-muted-foreground">
